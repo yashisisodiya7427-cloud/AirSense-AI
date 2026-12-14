@@ -716,9 +716,10 @@ def back_button():
         /* Streamlit wraps keyed widgets in an element whose class includes the key. */
         [class*="st-key-back_"] {
             position: fixed !important;
-            left: 50% !important;
-            transform: translateX(-50%) !important;
-            bottom: 1.25rem !important;
+            left: 22px !important;
+            right: auto !important;
+            transform: none !important;
+            bottom: 16px !important;
             z-index: 9999 !important;
             width: auto !important;
         }
