@@ -716,7 +716,8 @@ def back_button():
         /* Streamlit wraps keyed widgets in an element whose class includes the key. */
         [class*="st-key-back_"] {
             position: fixed !important;
-            left: 1.25rem !important;
+            left: 50% !important;
+            transform: translateX(-50%) !important;
             bottom: 1.25rem !important;
             z-index: 9999 !important;
             width: auto !important;
@@ -1384,9 +1385,6 @@ if page == "Home":
         ("🌿", "AQI Prediction",
          "Enter six pollutant values and get an estimated AQI with a category-wise advisory.",
          "Dashboard", "home_pred", "Predict AQI"),
-        ("📊", "Model Performance",
-         "Explore test-set results using MAE, RMSE, R² and actual-versus-predicted values.",
-         "Performance", "home_performance", "View Model Performance"),
         ("📡", "Live Air Quality Monitoring",
          "See how clean or polluted the air is in your city right now.",
          "Live", "home_live", "Monitor AQI"),
@@ -1423,6 +1421,41 @@ if page == "Home":
                         args=(target,),
                         use_container_width=True
                     )
+
+    # Small text-style link at the bottom centre of the home page.
+    st.markdown("""
+    <style>
+    [class*="st-key-home_model_performance"] {
+        position: fixed !important;
+        left: 50% !important;
+        transform: translateX(-50%) !important;
+        bottom: 12px !important;
+        z-index: 9999 !important;
+        width: auto !important;
+    }
+    [class*="st-key-home_model_performance"] button {
+        background: transparent !important;
+        border: none !important;
+        box-shadow: none !important;
+        color: #31566B !important;
+        min-height: 0 !important;
+        padding: 3px 8px !important;
+        font-size: 13px !important;
+        font-weight: 600 !important;
+        text-decoration: underline;
+    }
+    [class*="st-key-home_model_performance"] button:hover {
+        color: #075985 !important;
+        background: transparent !important;
+    }
+    </style>
+    """, unsafe_allow_html=True)
+    st.button(
+        "Model Performance",
+        key="home_model_performance",
+        on_click=go,
+        args=("Performance",)
+    )
 
 # =====================================================
 # 13. AQI DASHBOARD  (AQI PREDICTION)
